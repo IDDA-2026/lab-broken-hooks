@@ -45,6 +45,30 @@
   line-height: 1.5;
 }
 
+.skeleton {
+  background: #e0e0e0;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeletonTitle {
+  height: 18px;
+  width: 40%;
+  margin-bottom: 12px;
+}
+
+.skeletonBody {
+  height: 14px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
 @media (prefers-color-scheme: dark) {
   .panel {
     background-color: #111;
@@ -62,5 +86,9 @@
 
   .postBody {
     color: #aaa;
+  }
+
+  .skeleton {
+    background: #333;
   }
 }
