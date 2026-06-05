@@ -5,23 +5,34 @@ import { getPostsByUser } from "../lib/api";
 import styles from "./UserDetail.module.css";
 
 export default function UserDetail({ userId }) {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [postsState, setPostsState] = useState({
+    userId: null,
+    posts: [],
+  });
 
   useEffect(() => {
     if (userId == null) {
       return;
     }
-    setLoading(true);
+    let ignore = false;
+
     getPostsByUser(userId).then((data) => {
-      setPosts(data);
-      setLoading(false);
+      if (!ignore) {
+        setPostsState({ userId, posts: data });
+      }
     });
-  }, [userId, posts]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [userId]);
 
   if (userId == null) {
     return <p className={styles.placeholder}>Select a user to see their posts.</p>;
   }
+
+  const loading = postsState.userId !== userId;
+  const posts = loading ? [] : postsState.posts;
 
   if (loading) {
     return <p className={styles.placeholder}>Loading posts...</p>;
