@@ -29,6 +29,37 @@
   border-radius: 8px;
 }
 
+.listContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f5f5f5;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.searchInput {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.favoritesCount {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-left: 16px;
+}
+
 @media (max-width: 720px) {
   .layout {
     grid-template-columns: 1fr;
