@@ -45,6 +45,30 @@
   line-height: 1.5;
 }
 
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeletonPost {
+  height: 78px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eeeeee 25%, #f8f8f8 37%, #eeeeee 63%);
+  background-size: 400% 100%;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   .panel {
     background-color: #111;
@@ -62,5 +86,10 @@
 
   .postBody {
     color: #aaa;
+  }
+
+  .skeletonPost {
+    background: linear-gradient(90deg, #202020 25%, #2a2a2a 37%, #202020 63%);
+    background-size: 400% 100%;
   }
 }

@@ -9,11 +9,11 @@ import styles from "./UsersExplorer.module.css";
 export default function UsersExplorer() {
   const [users, setUsers] = useState([]);
   const [selectedUserId, setSelectedUserId] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
     getUsers()
       .then((data) => {
         setUsers(data);
@@ -30,10 +30,19 @@ export default function UsersExplorer() {
   }
 
   function handleToggleFavorite(userId) {
-    const user = users.find((item) => item.id === userId);
-    user.favorite = !user.favorite;
-    setUsers(users);
+    setUsers((currentUsers) =>
+      currentUsers.map((user) =>
+        user.id === userId ? { ...user, favorite: !user.favorite } : user
+      )
+    );
   }
+
+  const favoriteCount = users.filter((user) => user.favorite).length;
+  const visibleUsers = users
+    .filter((user) =>
+      user.name.toLowerCase().includes(searchTerm.trim().toLowerCase())
+    )
+    .sort((a, b) => Number(b.favorite) - Number(a.favorite));
 
   if (loading) {
     return <p className={styles.status}>Loading users...</p>;
@@ -46,7 +55,23 @@ export default function UsersExplorer() {
   return (
     <div className={styles.layout}>
       <section className={styles.list}>
-        {users.map((user) => (
+        <div className={styles.toolbar}>
+          <label className={styles.searchLabel} htmlFor="user-search">
+            Search users
+          </label>
+          <input
+            id="user-search"
+            className={styles.search}
+            type="search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="Search by name"
+          />
+          <p className={styles.count}>
+            {favoriteCount} favorite{favoriteCount === 1 ? "" : "s"}
+          </p>
+        </div>
+        {visibleUsers.map((user) => (
           <UserCard
             key={user.id}
             user={user}
@@ -55,6 +80,9 @@ export default function UsersExplorer() {
             onToggleFavorite={handleToggleFavorite}
           />
         ))}
+        {visibleUsers.length === 0 && (
+          <p className={styles.status}>No users match your search.</p>
+        )}
       </section>
       <section className={styles.detail}>
         <UserDetail userId={selectedUserId} />

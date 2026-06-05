@@ -11,6 +11,35 @@
   gap: 12px;
 }
 
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: end;
+}
+
+.searchLabel {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.search {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.count {
+  font-size: 14px;
+  color: #555;
+  white-space: nowrap;
+}
+
 .detail {
   position: sticky;
   top: 24px;
@@ -34,7 +63,24 @@
     grid-template-columns: 1fr;
   }
 
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
   .detail {
     position: static;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .searchLabel,
+  .count {
+    color: #aaa;
+  }
+
+  .search {
+    background-color: #111;
+    border-color: #333;
+    color: #ededed;
   }
 }
