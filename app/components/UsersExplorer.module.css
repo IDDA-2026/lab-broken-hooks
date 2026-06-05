@@ -38,3 +38,48 @@
     position: static;
   }
 }
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.searchInput {
+  padding: 10px 16px;
+  flex: 1;
+  max-width: 360px;
+  border: 2px solid #e2e2e2;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.searchInput:focus {
+  border-color: #0070f3;
+}
+
+.badge {
+  background-color: #f0f0f0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #333;
+}
+
+.noResults {
+  color: #666;
+  font-style: italic;
+  padding: 20px;
+}

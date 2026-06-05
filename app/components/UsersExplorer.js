@@ -11,6 +11,7 @@ export default function UsersExplorer() {
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     setLoading(true);
@@ -30,10 +31,21 @@ export default function UsersExplorer() {
   }
 
   function handleToggleFavorite(userId) {
-    const user = users.find((item) => item.id === userId);
-    user.favorite = !user.favorite;
-    setUsers(users);
+    setUsers(
+      users.map((user) => {
+        if (user.id === userId) {
+          return { ...user, favorite: !user.favorite };
+        }
+        return user;
+      })
+    );
   }
+
+  const filteredUsers = users.filter((user) =>
+    user.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const favoriteCount = users.filter((user) => user.favorite).length;
 
   if (loading) {
     return <p className={styles.status}>Loading users...</p>;
@@ -44,21 +56,39 @@ export default function UsersExplorer() {
   }
 
   return (
-    <div className={styles.layout}>
-      <section className={styles.list}>
-        {users.map((user) => (
-          <UserCard
-            key={user.id}
-            user={user}
-            isSelected={user.id === selectedUserId}
-            onSelect={handleSelect}
-            onToggleFavorite={handleToggleFavorite}
-          />
-        ))}
-      </section>
-      <section className={styles.detail}>
-        <UserDetail userId={selectedUserId} />
-      </section>
+    <div className={styles.container}>
+      <div className={styles.metaRow}>
+        <input
+          type="text"
+          placeholder="Search team members by name..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className={styles.searchInput}
+        />
+        <div className={styles.badge}>
+          Favorites: <strong>{favoriteCount}</strong>
+        </div>
+      </div>
+
+      <div className={styles.layout}>
+        <section className={styles.list}>
+          {filteredUsers.map((user) => (
+            <UserCard
+              key={user.id}
+              user={user}
+              isSelected={user.id === selectedUserId}
+              onSelect={handleSelect}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          ))}
+          {filteredUsers.length === 0 && (
+            <p className={styles.noResults}>No team members found.</p>
+          )}
+        </section>
+        <section className={styles.detail}>
+          <UserDetail userId={selectedUserId} />
+        </section>
+      </div>
     </div>
   );
 }
