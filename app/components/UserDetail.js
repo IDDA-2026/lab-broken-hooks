@@ -17,14 +17,27 @@ export default function UserDetail({ userId }) {
       setPosts(data);
       setLoading(false);
     });
-  }, [userId, posts]);
+  }, [userId]);
 
   if (userId == null) {
     return <p className={styles.placeholder}>Select a user to see their posts.</p>;
   }
 
   if (loading) {
-    return <p className={styles.placeholder}>Loading posts...</p>;
+    return (
+      <div className={styles.panel}>
+        <h2 className={styles.title}>Posts</h2>
+        <div className={styles.skeletonList}>
+          {[1, 2, 3].map((n) => (
+            <div key={n} className={styles.skeletonItem}>
+              <div className={styles.skeletonTitle} />
+              <div className={styles.skeletonLine} />
+              <div className={styles.skeletonLine} style={{ width: "80%" }} />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   }
 
   return (
