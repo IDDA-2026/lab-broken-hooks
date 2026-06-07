@@ -64,3 +64,58 @@
     color: #aaa;
   }
 }
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeletonItem {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .skeletonItem {
+    border-color: #262626;
+  }
+}
+
+.skeletonTitle {
+  height: 18px;
+  width: 60%;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeletonLine {
+  height: 14px;
+  width: 100%;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  .skeletonTitle,
+  .skeletonLine {
+    background-color: #2d3748;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
