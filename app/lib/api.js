@@ -8,8 +8,8 @@ export async function getUsers() {
   return response.json();
 }
 
-export async function getPostsByUser(userId) {
-  const response = await fetch(`${BASE_URL}/posts?userId=${userId}`);
+export async function getPostsByUser(userId, options = {}) {
+  const response = await fetch(`${BASE_URL}/posts?userId=${userId}`, options);
   if (!response.ok) {
     throw new Error(`Request failed with status ${response.status}`);
   }
