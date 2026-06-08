@@ -11,6 +11,7 @@ export default function UsersExplorer() {
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     setLoading(true);
@@ -30,11 +31,19 @@ export default function UsersExplorer() {
   }
 
   function handleToggleFavorite(userId) {
-    const user = users.find((item) => item.id === userId);
-    user.favorite = !user.favorite;
-    setUsers(users);
+    setUsers((prevUsers) =>
+      prevUsers.map((user) =>
+        user.id === userId ? { ...user, favorite: !user.favorite } : user,
+      ),
+    );
   }
 
+  const favoriteCount = users.filter((u) => u.favorite).length;
+  const processedUsers = users
+    .filter((user) =>
+      user.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    )
+    .sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0));
   if (loading) {
     return <p className={styles.status}>Loading users...</p>;
   }
@@ -46,7 +55,42 @@ export default function UsersExplorer() {
   return (
     <div className={styles.layout}>
       <section className={styles.list}>
-        {users.map((user) => (
+        <div
+          style={{
+            marginBottom: "20px",
+            display: "flex",
+            gap: "15px",
+            alignItems: "center",
+          }}
+        >
+          <input
+            type="text"
+            placeholder="Search users by name..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            style={{
+              padding: "10px 14px",
+              borderRadius: "8px",
+              border: "1px solid #ccc",
+              flex: 1,
+              fontSize: "14px",
+            }}
+          />
+          <span
+            style={{
+              fontWeight: "bold",
+              background: "#ffd700",
+              color: "#333",
+              padding: "8px 14px",
+              borderRadius: "20px",
+              fontSize: "14px",
+            }}
+          >
+            ⭐ Favorites: {favoriteCount}
+          </span>
+        </div>
+
+        {processedUsers.map((user) => (
           <UserCard
             key={user.id}
             user={user}

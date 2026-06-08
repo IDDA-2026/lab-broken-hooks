@@ -8,16 +8,17 @@ export default function UserDetail({ userId }) {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (userId == null) {
-      return;
-    }
-    setLoading(true);
-    getPostsByUser(userId).then((data) => {
-      setPosts(data);
-      setLoading(false);
-    });
-  }, [userId, posts]);
+
+useEffect(() => {
+  if (userId == null) {
+    return;
+  }
+  setLoading(true);
+  getPostsByUser(userId).then((data) => {
+    setPosts(data);
+    setLoading(false);
+  });
+}, [userId]); 
 
   if (userId == null) {
     return <p className={styles.placeholder}>Select a user to see their posts.</p>;
