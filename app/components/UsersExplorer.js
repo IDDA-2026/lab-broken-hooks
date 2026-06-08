@@ -29,11 +29,20 @@ export default function UsersExplorer() {
     setSelectedUserId(userId);
   }
 
+  // function handleToggleFavorite(userId) {
+  //   const user = users.find((item) => item.id === userId);
+  //   user.favorite = !user.favorite;
+  //   setUsers(users);
+  // }
   function handleToggleFavorite(userId) {
-    const user = users.find((item) => item.id === userId);
-    user.favorite = !user.favorite;
-    setUsers(users);
-  }
+  setUsers(
+    users.map((user) =>
+      user.id === userId
+        ? { ...user, favorite: !user.favorite }
+        : user
+    )
+  );
+}
 
   if (loading) {
     return <p className={styles.status}>Loading users...</p>;
