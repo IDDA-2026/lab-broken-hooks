@@ -11,6 +11,7 @@ export default function UsersExplorer() {
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     setLoading(true);
@@ -30,10 +31,26 @@ export default function UsersExplorer() {
   }
 
   function handleToggleFavorite(userId) {
-    const user = users.find((item) => item.id === userId);
-    user.favorite = !user.favorite;
-    setUsers(users);
+    setUsers((prevUsers) =>
+      prevUsers.map((item) =>
+        item.id === userId 
+          ? { ...item, favorite: !item.favorite } 
+          : item
+      )
+    );
   }
+
+  const favoriteCount = users.filter((u) => u.favorite).length;
+
+  const filteredAndSortedUsers = users
+    .filter((user) =>
+      user.name.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+    .sort((a, b) => {
+      const aFav = a.favorite ? 1 : 0;
+      const bFav = b.favorite ? 1 : 0;
+      return bFav - aFav;
+    });
 
   if (loading) {
     return <p className={styles.status}>Loading users...</p>;
@@ -46,7 +63,28 @@ export default function UsersExplorer() {
   return (
     <div className={styles.layout}>
       <section className={styles.list}>
-        {users.map((user) => (
+        <div style={{ marginBottom: "16px" }}>
+          <h2 style={{ fontSize: "1.2rem", fontWeight: "bold" }}>
+            Users ({favoriteCount} favorites selected)
+          </h2>
+        </div>
+
+        <input
+          type="text"
+          placeholder="Search users by name..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "8px",
+            marginBottom: "16px",
+            border: "1px solid #ccc",
+            borderRadius: "4px",
+            color: "#000"
+          }}
+        />
+
+        {filteredAndSortedUsers.map((user) => (
           <UserCard
             key={user.id}
             user={user}
@@ -56,6 +94,7 @@ export default function UsersExplorer() {
           />
         ))}
       </section>
+      
       <section className={styles.detail}>
         <UserDetail userId={selectedUserId} />
       </section>
