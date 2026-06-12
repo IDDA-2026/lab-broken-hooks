@@ -12,8 +12,10 @@ export default function UsersExplorer() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // USERS FETCH
   useEffect(() => {
     setLoading(true);
+
     getUsers()
       .then((data) => {
         setUsers(data);
@@ -25,14 +27,20 @@ export default function UsersExplorer() {
       });
   }, []);
 
+  // SELECT USER
   function handleSelect(userId) {
     setSelectedUserId(userId);
   }
 
+  // ⭐ FIXED FAVORITE TOGGLE (IMPORTANT PART)
   function handleToggleFavorite(userId) {
-    const user = users.find((item) => item.id === userId);
-    user.favorite = !user.favorite;
-    setUsers(users);
+    setUsers(
+      users.map((user) =>
+        user.id === userId
+          ? { ...user, favorite: !user.favorite }
+          : user
+      )
+    );
   }
 
   if (loading) {
@@ -56,6 +64,7 @@ export default function UsersExplorer() {
           />
         ))}
       </section>
+
       <section className={styles.detail}>
         <UserDetail userId={selectedUserId} />
       </section>
