@@ -30,9 +30,12 @@ export default function UsersExplorer() {
   }
 
   function handleToggleFavorite(userId) {
-    const user = users.find((item) => item.id === userId);
-    user.favorite = !user.favorite;
-    setUsers(users);
+    const updatedUsers = users.map((user) =>
+    user.id === userId
+      ? { ...user, favorite: !user.favorite }
+      : user
+    );
+    setUsers(updatedUsers);
   }
 
   if (loading) {
